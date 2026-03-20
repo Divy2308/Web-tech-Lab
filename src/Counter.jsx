@@ -2,16 +2,16 @@ import { useState } from "react";
 import './Counter.css';
 
 function Counter() {
-    const [initialValue, setInitialValue] = useState(0);
+    const [stepSize, setStepSize] = useState(1);
     const [count, setCount] = useState(0);
 
-    const increment = () => setCount(count + 1);
-    const decrement = () => setCount(count - 1);
-    const reset = () => setCount(initialValue);
+    const increment = () => setCount(count + stepSize);
+    const decrement = () => setCount(count - stepSize);
+    const reset = () => setCount(0);
 
-    const handleInitialValueChange = (e) => {
-        const newValue = parseInt(e.target.value) || 0;
-        setInitialValue(newValue);
+    const handleStepSizeChange = (e) => {
+        const newValue = parseInt(e.target.value);
+        setStepSize(isNaN(newValue) ? 0 : newValue);
     };
 
     return (
@@ -30,12 +30,12 @@ function Counter() {
 
             <div className="settings-section">
                 <label className="settings-label">
-                    <span>Initial Value:</span>
+                    <span>Step Size:</span>
                     <input 
                         type="number" 
                         className="settings-input"
-                        value={initialValue} 
-                        onChange={handleInitialValueChange} 
+                        value={stepSize} 
+                        onChange={handleStepSizeChange} 
                     />
                 </label>
             </div>
