@@ -3,5 +3,12 @@
   justify-content: center;
   align-items: center;
   width: 100%;
-  padding: 20px;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 16px;
+  }
 }

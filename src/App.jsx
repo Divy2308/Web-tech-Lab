@@ -1,10 +1,10 @@
 import './App.css'
-import Counter from './Counter'
+import Login from './Login'
 
 function App() {
   return (
     <main className="app-container">
-      <Counter />
+      <Login />
     </main>
   )
 }
